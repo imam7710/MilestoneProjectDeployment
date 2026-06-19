@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature Tools | HeavyDuty Solutions Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+    <!-- <script>
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = "login.html";
+        }
+    </script> -->
+
+    <nav class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-orange-500">HeavyDuty Solutions Indonesia</a>
+            <div class="hidden md:flex gap-8">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="feature.html" class="text-orange-500">Feature</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="contact.html">Contact</a>
+                <a href="About.html">About Us</a>
+                <button onclick="logout()" class="text-red-500 font-bold hover:underline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-16 text-center">
+        <p class="text-orange-500 font-semibold">Our Features</p>
+        <h1 class="text-5xl font-bold mt-3">Heavy Equipment Tools</h1>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-6 pb-20">
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <div class="bg-white rounded-2xl shadow p-8">
+                <h2 class="text-2xl font-bold">Rental Estimator</h2>
+
+                <select id="rentEquipment" class="w-full border p-3 rounded mt-5">
+                    <option>Excavator</option>
+                    <option>Crane</option>
+                    <option>Loader</option>
+                </select>
+
+                <input type="number" id="rentDay" placeholder="Rental Day" class="w-full border p-3 rounded mt-4">
+
+                <select id="operator" class="w-full border p-3 rounded mt-4">
+                    <option value="" disabled selected>Need an operator?</option>
+                    <option value="Yes">Yes, include operator</option>
+                    <option value="No">No, self-operated</option>
+                </select>
+
+                <button onclick="calculateRental()"
+                    class="w-full bg-orange-500 text-white rounded py-3 mt-5 hover:bg-orange-600">
+                    Calculate
+                </button>
+
+                <div id="rentResult" class="mt-5"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow p-8">
+                <h2 class="text-2xl font-bold">Operating Cost</h2>
+
+                <select id="fuelEquipment" class="w-full border p-3 rounded mt-5">
+                    <option>Excavator</option>
+                    <option>Crane</option>
+                    <option>Loader</option>
+                </select>
+
+                <input type="number" id="hour" placeholder="Operating Hour" class="w-full border p-3 rounded mt-4">
+                <input type="number" id="fuel" placeholder="Fuel Price" class="w-full border p-3 rounded mt-4">
+
+                <button onclick="calculateOperation()"
+                    class="w-full bg-orange-500 text-white rounded py-3 mt-5 hover:bg-orange-600">
+                    Calculate
+                </button>
+
+                <div id="operationResult" class="mt-5"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white text-center py-10">
+        <h2 class="text-2xl font-bold text-orange-500">HeavyDuty Solutions Indonesia</h2>
+    </footer>
+
+    <script>
+        function format(n) {
+            return Number(n).toLocaleString();
+        }
+
+        function calculateRental() {
+            const equipment = document.getElementById("rentEquipment").value;
+            const day = Number(document.getElementById("rentDay").value);
+            const operator = document.getElementById("operator").value;
+
+            let price = 0;
+            if (equipment === "Excavator") price = 2500000;
+            if (equipment === "Crane") price = 5000000;
+            if (equipment === "Loader") price = 3000000;
+
+            let operatorCost = operator === "Yes" ? 500000 * day : 0;
+            let rental = price * day;
+            let total = rental + operatorCost;
+
+            document.getElementById("rentResult").innerHTML = `
+                <p>Rental : Rp ${format(rental)}</p>
+                <p>Operator : Rp ${format(operatorCost)}</p>
+                <h3 class="font-bold mt-2">Total : Rp ${format(total)}</h3>
+            `;
+        }
+
+        function calculateOperation() {
+            const equipment = document.getElementById("fuelEquipment").value;
+            const hour = Number(document.getElementById("hour").value);
+            const fuel = Number(document.getElementById("fuel").value);
+
+            let usage = 20;
+            if (equipment === "Crane") usage = 15;
+            if (equipment === "Loader") usage = 12;
+
+            let fuelCost = hour * usage * fuel;
+            let service = hour * 5000;
+            let total = fuelCost + service;
+
+            document.getElementById("operationResult").innerHTML = `
+                <p>Fuel : Rp ${format(fuelCost)}</p>
+                <p>Maintenance : Rp ${format(service)}</p>
+                <h3 class="font-bold mt-2">Total : Rp ${format(total)}</h3>
+            `;
+        }
+    </script>
+
+    <script>
+        function logout() {
+            localStorage.removeItem('isLoggedIn'); // Menghapus tanda login
+            window.location.href = "login.html";    // Lempar ke halaman login
+        }
+    </script>
+</body>
+
+</html>

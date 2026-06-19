@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products & Services | HeavyDuty Solutions Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+    <!-- <script>
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = "login.html";
+        }
+    </script> -->
+    <nav class="bg-white shadow">
+        <div class="hidden md:flex gap-8 font-medium">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <button onclick="logout()" class="text-red-500 font-bold hover:underline">Logout</button>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-orange-500">HeavyDuty Solutions Indonesia</a>
+            <div class="hidden md:flex gap-8 font-medium">
+                <a href="index.html">Home</a>
+                <a href="products.html" class="text-orange-500">Products</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="feature.html">Feature</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="contact.html">Contact</a>
+                <a href="About.html">About Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-16 max-w-7xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-12">Our Products</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow">
+                <img src="assets\Excavator.jpg" alt="Excavator" class="w-full h-40 object-cover rounded mb-4">
+                <h3 class="text-xl font-bold">Excavator</h3>
+                <p class="text-gray-500 mt-2">High-performance excavators for mining and construction.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <img src="assets/Dump Truck.jpg" alt="Dump Truck" class="w-full h-40 object-cover rounded mb-4">
+                <h3 class="text-xl font-bold">Dump Truck</h3>
+                <p class="text-gray-500 mt-2">Heavy-duty dump trucks for efficient material transport.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <img src="assets/Crane.jpg" alt="Mobile Crane" class="w-full h-40 object-cover rounded mb-4">
+                <h3 class="text-xl font-bold">Mobile Crane</h3>
+                <p class="text-gray-500 mt-2">Versatile lifting solutions for various site requirements.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">Our Services</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="border p-8 rounded-xl text-center">
+                    <h3 class="text-xl font-bold text-orange-500">Warranty Services</h3>
+                    <p class="mt-4 text-gray-600">Full coverage and support for your equipment assurance.</p>
+                </div>
+                <div class="border p-8 rounded-xl text-center">
+                    <h3 class="text-xl font-bold text-orange-500">Maintenance Services</h3>
+                    <p class="mt-4 text-gray-600">Routine checks and professional repair for machine longevity.</p>
+                </div>
+                <div class="border p-8 rounded-xl text-center">
+                    <h3 class="text-xl font-bold text-orange-500">Certified Machine Rebuild</h3>
+                    <p class="mt-4 text-gray-600">Professional rebuild services to bring your machine back to standard.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white text-center py-10">
+        <h2 class="text-2xl font-bold text-orange-500">HeavyDuty Solutions Indonesia</h2>
+    </footer>
+    <script>
+        function logout() {
+            localStorage.removeItem('isLoggedIn'); // Menghapus tanda login
+            window.location.href = "login.html";    // Lempar ke halaman login
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | HeavyDuty Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100 pb-20">
+    <!-- <script>
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = "login.html";
+        }
+    </script> -->
+
+    <nav class="bg-white shadow mb-10">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-orange-500">HeavyDuty Solutions</a>
+            <div class="hidden md:flex gap-8 font-medium">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="gallery.html" class="text-orange-500">Gallery</a>
+                <a href="feature.html">Feature</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="contact.html">Contact</a>
+                <a href="About.html">About Us</a>
+                <button onclick="logout()" class="text-red-500 font-bold hover:underline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-center gap-4 mb-10">
+            <button onclick="showCategory('excavator')"
+                class="bg-orange-500 text-white px-6 py-2 rounded hover:bg-orange-600">Excavator</button>
+            <button onclick="showCategory('dumptruck')"
+                class="bg-orange-500 text-white px-6 py-2 rounded hover:bg-orange-600">Dump Truck</button>
+            <button onclick="showCategory('mobilecrane')"
+                class="bg-orange-500 text-white px-6 py-2 rounded hover:bg-orange-600">Mobile Crane</button>
+        </div>
+
+        <div id="excavator" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/XT100.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Excavator 10 Ton - XT100</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/XT200.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Excavator 20 Ton - XT200</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/XT300.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Excavator 30 Ton - XT300</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/XT500.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Excavator 50 Ton - XT500</p>
+            </div>
+        </div>
+
+        <div id="dumptruck" class="grid grid-cols-2 md:grid-cols-4 gap-4 hidden">
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/DT10.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Dump Truck 20 Ton - DT200</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/DT20.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Dump Truck 30 Ton - DT300</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/DT40.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Dump Truck 40 Ton - DT400</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/DT60.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Dump Truck 60 Ton - DT600</p>
+            </div>
+        </div>
+
+        <div id="mobilecrane" class="grid grid-cols-2 md:grid-cols-4 gap-4 hidden">
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/MC20T.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Mobile Crane 20 Ton - MC200T</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/MC30T.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Mobile Crane 30 Ton - MC300T</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/MC55T.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Mobile Crane 55 Ton - MC550T</p>
+            </div>
+            <div class="bg-white p-4 rounded shadow text-center"><img src="assets/MC100T.jpg"
+                    class="w-full h-32 object-cover rounded mb-2">
+                <p class="font-bold">Mobile Crane 100 Ton - MC1000T</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showCategory(id) {
+            // Sembunyiin semua
+            document.getElementById('excavator').classList.add('hidden');
+            document.getElementById('dumptruck').classList.add('hidden');
+            document.getElementById('mobilecrane').classList.add('hidden');
+
+            // Tampilkan yang dipilih
+            document.getElementById(id).classList.remove('hidden');
+        }
+    </script>
+    <script>
+        function logout() {
+            localStorage.removeItem('isLoggedIn'); // Menghapus tanda login
+            window.location.href = "login.html";    // Lempar ke halaman login
+        }
+    </script>
+</body>
+
+</html>

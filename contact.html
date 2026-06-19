@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | HeavyDuty Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+    <!-- <script>
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = "login.html";
+        }
+    </script> -->
+
+    <nav class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-orange-500">HeavyDuty Solutions</a>
+            <div class="hidden md:flex gap-8 font-medium">
+                <a href="index.html" class="hover:text-orange-500">Home</a>
+                <a href="contact.html" class="text-orange-500">Contact</a>
+                <button onclick="logout()" class="text-red-500 font-bold hover:underline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-20 text-center px-6">
+        <p class="text-orange-500 font-semibold tracking-widest">CONTACT US</p>
+        <h1 class="text-5xl font-bold mt-4">Let's Build Together</h1>
+    </section>
+
+    <section class="pb-20">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10">
+
+            <div class="bg-orange-500 text-white rounded-2xl p-10">
+                <h2 class="text-3xl font-bold">Contact Information</h2>
+                <div class="mt-10 space-y-8">
+                    <div>
+                        <h3 class="font-bold">📍 Address</h3>
+                        <p class="mt-2">Jakarta, Indonesia</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold">☎ Phone</h3>
+                        <p class="mt-2">+62 812 3456 7890</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold">✉ Email</h3>
+                        <p class="mt-2">info@heavyduty.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-10">
+                <form id="contactForm">
+                    <div class="mb-5">
+                        <label class="block mb-2 font-semibold">Full Name</label>
+                        <input type="text" id="name" class="w-full border p-3 rounded-lg outline-orange-300" required>
+                    </div>
+                    <div class="mb-5">
+                        <label class="block mb-2 font-semibold">Email</label>
+                        <input type="email" id="email" class="w-full border p-3 rounded-lg outline-orange-300" required>
+                    </div>
+                    <div class="mb-5">
+                        <label class="block mb-2 font-semibold">Message</label>
+                        <textarea id="message" rows="6" class="w-full border p-3 rounded-lg outline-orange-300"
+                            required></textarea>
+                    </div>
+
+                    <p id="errorMsg" class="text-red-500 text-sm mt-4 hidden">Please fill all fields</p>
+
+                    <button type="submit"
+                        class="mt-4 w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition duration-200">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const contactForm = document.getElementById("contactForm");
+        const errorMsg = document.getElementById("errorMsg");
+
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const data = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                message: document.getElementById("message").value
+            };
+
+            // Kirim ke backend
+            fetch("http://localhost:3000/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            })
+                .then(res => res.json())
+                .then(result => {
+                    alert(result.message); // Akan muncul "Message Sent"
+                    contactForm.reset();
+                })
+                .catch(err => {
+                    errorMsg.innerText = "Error connecting to server";
+                    errorMsg.classList.remove("hidden");
+                });
+        });
+    </script>
+    <script>
+        function logout() {
+            localStorage.removeItem('isLoggedIn'); // Menghapus tanda login
+            window.location.href = "login.html";    // Lempar ke halaman login
+        }
+    </script>
+</body>
+
+</html>
